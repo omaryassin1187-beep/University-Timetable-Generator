@@ -64,6 +64,7 @@ def load_sample_data():
     
 
 
+
 def create_test_data():
 
     # ==================================
@@ -76,7 +77,6 @@ def create_test_data():
 
     rooms = [
 
-        # Theory halls
         Room(
             "Hall_1",
             "hall",
@@ -95,7 +95,6 @@ def create_test_data():
             ]
         ),
 
-        # Laboratories
         Room(
             "Lab_1",
             "lab",
@@ -119,7 +118,6 @@ def create_test_data():
 
     instructors = [
 
-        # S1: Flexible lecturer
         Instructor(
             "inst_1",
             "Dr. Basel",
@@ -130,7 +128,6 @@ def create_test_data():
             ]
         ),
 
-        # S2: Highly constrained lecturer
         Instructor(
             "inst_2",
             "Dr. Nour",
@@ -245,116 +242,130 @@ def create_test_data():
 
     sessions = [
 
-        # AI Department
+        # ==================================
+        # Fourth Year
+        # ==================================
 
+        # S1: Common subject for all departments in Y4
         Session(
             "S1",
             "Search Algorithms",
             "theory",
-            "AI",
+            ["Y4_AI", "Y4_SE", "Y4_NW"],
             "inst_1",
             2
         ),
 
+        # S2: Specialized subject for Y4 AI
         Session(
             "S2",
             "Machine Learning",
             "theory",
-            "AI",
+            ["Y4_AI"],
             "inst_2",
             3
         ),
 
+        # S3: Lab for a specific group
         Session(
             "S3",
             "Search Algorithms Lab",
             "lab",
-            "AI_G1",
+            ["Y4_AI_G1"],
             "inst_3",
             2
         ),
 
+        # S4: Common subject for AI and SE
         Session(
             "S4",
             "Artificial Intelligence",
             "theory",
-            "SE",
+            ["Y4_AI", "Y4_SE"],
             "inst_4",
             2
         ),
 
-        # SE Department
-
+        # S5: Lab for a specific SE group
         Session(
             "S5",
             "Programming Lab",
             "lab",
-            "SE_G1",
+            ["Y4_SE_G1"],
             "inst_5",
             3
         ),
 
+        # ==================================
+        # Fifth Year
+        # ==================================
+
+        # S6: Specialized subject for Y5 NW
         Session(
             "S6",
             "Database Systems",
             "theory",
-            "NW",
+            ["Y5_NW"],
             "inst_6",
             2
         ),
 
-        # NW Department
-
+        # S7: Lab for a specific Y5 AI group
         Session(
             "S7",
             "Network Lab",
             "lab",
-            "AI_G2",
+            ["Y5_AI_G2"],
             "inst_7",
             2
         ),
 
+        # S8: Common subject for AI and SE in Y5
         Session(
             "S8",
             "Software Engineering",
             "theory",
-            "AI",
+            ["Y5_AI", "Y5_SE"],
             "inst_8",
             2
         ),
 
+        # S9: Lab for a specific Y5 NW group
         Session(
             "S9",
             "Network Programming Lab",
             "lab",
-            "NW_G1",
+            ["Y5_NW_G1"],
             "inst_9",
             3
         ),
 
+        # S10: Specialized subject for Y5 SE
         Session(
             "S10",
             "Operating Systems",
             "theory",
-            "SE",
+            ["Y5_SE"],
             "inst_10",
             2
         ),
 
+        # S11: Lab for another Y5 SE group
         Session(
             "S11",
             "Software Testing Lab",
             "lab",
-            "SE_G2",
+            ["Y5_SE_G2"],
             "inst_11",
             2
         ),
 
+        # S12: Common subject for NW in both years
         Session(
             "S12",
             "Computer Networks",
             "theory",
-            "NW",
+            ["Y4_NW", "Y5_NW"],
             "inst_12",
             3
         )
@@ -373,6 +384,7 @@ def create_test_data():
     # ==================================
 
     backtracking_rooms = [
+
         Room(
             "Hall_1",
             "hall",
@@ -421,7 +433,7 @@ def create_test_data():
             "S1",
             "Subject A",
             "theory",
-            "AI",
+            ["Y4_AI"],
             "inst_1",
             2
         ),
@@ -430,7 +442,7 @@ def create_test_data():
             "S2",
             "Subject B",
             "theory",
-            "AI",
+            ["Y4_AI"],
             "inst_2",
             3
         )
@@ -450,285 +462,8 @@ def create_test_data():
     }
 
 
-    # ==================================
-    # 1. Performance Test Data
-    # ==================================
 
-    rooms = [
-        Room(
-            "Hall_1",
-            "hall",
-            mandatory=[
-                {
-                    "day": day,
-                    "from": "08:30",
-                    "to": "17:30"
-                }
-                for day in days
-            ]
-        )
-    ]
-
-    instructors = []
-    sessions = []
-
-    departments = ["AI", "SE", "NW"]
-
-    for i in range(1, 13):
-
-        instructors.append(
-            Instructor(
-                f"inst_{i}",
-                f"Instructor {i}",
-                "lecturer",
-                mandatory=[
-                    {
-                        "day": day,
-                        "from": "08:30",
-                        "to": "17:30"
-                    }
-                    for day in days
-                ]
-            )
-        )
-
-        sessions.append(
-            Session(
-                f"S{i}",
-                f"Subject {i}",
-                "theory",
-                departments[(i - 1) % len(departments)],
-                f"inst_{i}",
-                2
-            )
-        )
-
-    performance_problem = {
-        "days": days,
-        "time_slots": time_slots,
-        "rooms": rooms,
-        "instructors": instructors,
-        "sessions": sessions
-    }
-
-    # ==================================
-    # 2. Backtracking Test Data
-    # ==================================
-
-    backtracking_rooms = [
-        Room(
-            "Hall_1",
-            "hall",
-            mandatory=[
-                {
-                    "day": "Sun",
-                    "from": "08:30",
-                    "to": "17:30"
-                }
-            ]
-        )
-    ]
-
-    backtracking_instructors = [
-        Instructor(
-            "inst_1",
-            "Dr. Basel",
-            "lecturer",
-            mandatory=[
-                {
-                    "day": "Sun",
-                    "from": "08:30",
-                    "to": "17:30"
-                }
-            ]
-        ),
-
-        Instructor(
-            "inst_2",
-            "Dr. Nour",
-            "lecturer",
-            mandatory=[
-                {
-                    "day": "Sun",
-                    "from": "08:30",
-                    "to": "11:30"
-                }
-            ]
-        )
-    ]
-
-    backtracking_sessions = [
-        Session(
-            "S1",
-            "Subject A",
-            "theory",
-            "AI",
-            "inst_1",
-            2
-        ),
-
-        Session(
-            "S2",
-            "Subject B",
-            "theory",
-            "AI",
-            "inst_2",
-            3
-        )
-    ]
-
-    backtracking_problem = {
-        "days": ["Sun"],
-        "time_slots": time_slots,
-        "rooms": backtracking_rooms,
-        "instructors": backtracking_instructors,
-        "sessions": backtracking_sessions
-    }
-
-    return {
-        "performance": performance_problem,
-        "backtracking": backtracking_problem
-    }
-
-
-    # ==================================
-    # 1. Performance Test Data
-    # ==================================
-
-    rooms = [
-        Room(
-            "Hall_1",
-            "hall",
-            mandatory=[
-                {
-                    "day": day,
-                    "from": "08:30",
-                    "to": "17:30"
-                }
-                for day in days
-            ]
-        )
-    ]
-
-    instructors = []
-
-    sessions = []
-
-    for i in range(1, 13):
-
-        instructors.append(
-            Instructor(
-                f"inst_{i}",
-                f"Instructor {i}",
-                "lecturer",
-                mandatory=[
-                    {
-                        "day": day,
-                        "from": "08:30",
-                        "to": "17:30"
-                    }
-                    for day in days
-                ]
-            )
-        )
-
-        sessions.append(
-            Session(
-                f"S{i}",
-                f"Subject {i}",
-                "theory",
-                f"Group_{i}",
-                f"inst_{i}",
-                2
-            )
-        )
-
-    performance_problem = {
-        "days": days,
-        "time_slots": time_slots,
-        "rooms": rooms,
-        "instructors": instructors,
-        "sessions": sessions
-    }
-
-    # ==================================
-    # 2. Backtracking Test Data
-    # ==================================
-
-    backtracking_rooms = [
-        Room(
-            "Hall_1",
-            "hall",
-            mandatory=[
-                {
-                    "day": "Sun",
-                    "from": "08:30",
-                    "to": "17:30"
-                }
-            ]
-        )
-    ]
-
-    backtracking_instructors = [
-        Instructor(
-            "inst_1",
-            "Dr. Basel",
-            "lecturer",
-            mandatory=[
-                {
-                    "day": "Sun",
-                    "from": "08:30",
-                    "to": "17:30"
-                }
-            ]
-        ),
-
-        Instructor(
-            "inst_2",
-            "Dr. Nour",
-            "lecturer",
-            mandatory=[
-                {
-                    "day": "Sun",
-                    "from": "08:30",
-                    "to": "11:30"
-                }
-            ]
-        )
-    ]
-
-    backtracking_sessions = [
-        Session(
-            "S1",
-            "Subject A",
-            "theory",
-            "AI",
-            "inst_1",
-            2
-        ),
-
-        Session(
-            "S2",
-            "Subject B",
-            "theory",
-            "AI",
-            "inst_2",
-            3
-        )
-    ]
-
-    backtracking_problem = {
-        "days": ["Sun"],
-        "time_slots": time_slots,
-        "rooms": backtracking_rooms,
-        "instructors": backtracking_instructors,
-        "sessions": backtracking_sessions
-    }
-
-    return {
-        "performance": performance_problem,
-        "backtracking": backtracking_problem
-    }
+    
 
 
 if __name__ == "__main__":
