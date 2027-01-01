@@ -16,24 +16,53 @@ def get_instructor_by_id(problem, instructor_id):
     return None
 
 
-def get_target_groups(target):
-    if target in group_to_target:
-        return {target}
+def get_target_groups(targets):
 
-    return {
-        group
-        for group, department in group_to_target.items()
-        if department == target
-    }
+    groups = set()
+
+    for target in targets:
+
+        if target in group_to_target:
+            # Target is a specific group, such as Y4_AI_G1
+            groups.add(target)
+
+        elif target in group_to_target.values():
+            # Target is a department, such as Y4_AI
+            groups.update(
+                group
+                for group, department in group_to_target.items()
+                if department == target
+            )
+
+        else:
+            return set()
+
+    return groups
 
 
 def is_valid_target(session):
+
+    if not isinstance(session.targets, list):
+        return False
+
+    if not session.targets:
+        return False
+
     if session.kind == "theory":
+
         departments = set(group_to_target.values())
-        return session.target in departments
+
+        return all(
+            target in departments
+            for target in session.targets
+        )
 
     if session.kind == "lab":
-        return session.target in group_to_target
+
+        return all(
+            target in group_to_target
+            for target in session.targets
+        )
 
     return False
 
@@ -184,22 +213,27 @@ def has_group_conflict(
     session_id,
     day,
     new_slots,
-    session_target
+    session_targets
 ):
-    new_groups = get_target_groups(session_target)
+
+    new_groups = get_target_groups(session_targets)
 
     if not new_groups:
         return True
 
     for other_session, _ in state.get_day_assignments(day):
+
         if other_session.id == session_id:
             continue
 
-        other_groups = get_target_groups(other_session.target)
+        other_groups = get_target_groups(
+            other_session.targets
+        )
 
         if not other_groups:
             return True
 
+        # No shared student groups
         if new_groups.isdisjoint(other_groups):
             continue
 
@@ -207,6 +241,7 @@ def has_group_conflict(
             state.get_session_slots(other_session.id)
         )
 
+        # Shared groups and overlapping time
         if not other_slots.isdisjoint(new_slots):
             return True
 
@@ -314,7 +349,7 @@ def is_valid(problem, state, session, day, start_time, room_id):
         session.id,
         day,
         new_slots,
-        session.target
+        session.targets
     ):
         return False
 
