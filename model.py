@@ -4,11 +4,15 @@ time_slots = ["08:30", "09:30", "10:30", "11:30",
             "12:30", "13:30", "14:30", "15:30", "16:30"]
 
 group_to_target = {
-    "AI_G1": "AI", "AI_G2": "AI", "AI_G3": "AI", "AI_G4": "AI", "AI_G5": "AI",
-    "AI_G6": "AI", "AI_G7": "AI", "AI_G8": "AI", "AI_G9": "AI", "AI_G10": "AI",
-    "SE_G1": "SE", "SE_G2": "SE", "SE_G3": "SE", "SE_G4": "SE",
-    "SE_G5": "SE", "SE_G6": "SE", "SE_G7": "SE", "SE_G8": "SE",
-    "NW_G1": "NW", "NW_G2": "NW"
+    "Y4_AI_G1": "Y4_AI", "Y4_AI_G2": "Y4_AI", "Y4_AI_G3": "Y4_AI", "Y4_AI_G4": "Y4_AI", "Y4_AI_G5": "Y4_AI",
+    "Y4_AI_G6": "Y4_AI", "Y4_AI_G7": "Y4_AI", "Y4_AI_G8": "Y4_AI", "Y4_AI_G9": "Y4_AI", "Y4_AI_G10": "Y4_AI",
+    "Y4_SE_G1": "Y4_SE", "Y4_SE_G2": "Y4_SE", "Y4_SE_G3": "Y4_SE", "Y4_SE_G4": "Y4_SE",
+    "Y4_SE_G5": "Y4_SE", "Y4_SE_G6": "Y4_SE", "Y4_SE_G7": "Y4_SE", "Y4_SE_G8": "Y4_SE",
+    "Y4_NW_G1": "Y4_NW", "Y4_NW_G2": "Y4_NW",
+
+    "Y5_AI_G1": "Y5_AI", "Y5_AI_G2": "Y5_AI",
+    "Y5_SE_G1": "Y5_SE", "Y5_SE_G2": "Y5_SE", 
+    "Y5_NW_G1": "Y5_NW", "Y5_NW_G2": "Y5_NW",
 }
 
 def slot_index(time_str):
@@ -35,10 +39,10 @@ class Instructor:
         self.preferences = preferences if preferences is not None else []        
 
 class Session:
-    def __init__(self, session_id, course_name, kind, target, instructor_id, duration):
+    def __init__(self, session_id, course_name, kind, targets, instructor_id, duration):
         self.id = session_id
         self.course_name = course_name
         self.kind = kind               
-        self.target = target           
+        self.targets = targets if isinstance(targets,list) else [targets]           
         self.instructor_id = instructor_id
         self.duration = duration        

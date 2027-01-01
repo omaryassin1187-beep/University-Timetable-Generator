@@ -15,36 +15,46 @@ def load_sample_data():
             {"day": "Sun", "from": "08:30", "to": "17:30"},
             {"day": "Tue", "from": "08:30", "to": "17:30"},
         ]),
-    ]
-
-    instructors = [
-        Instructor("inst_1", "Dr. Basel", "lecturer", mandatory=[
-            {"day": "Sun", "from": "08:30", "to": "14:30"},
-            {"day": "Tue", "from": "08:30", "to": "14:30"}
-        ]),
-        Instructor("inst_2", "Eng. Nour", "lab_engineer", mandatory=[
-            {"day": "Sun", "from": "10:30", "to": "17:30"},
-            {"day": "Tue", "from": "08:30", "to": "17:30"}
-        ]),
-        Instructor("inst_3", "Eng. Omar", "lab_engineer", mandatory=[
-            {"day": "Sun", "from": "08:30", "to": "17:30"},
-            {"day": "Tue", "from": "08:30", "to": "17:30"}
+        Room("Hall_2", "hall", mandatory = [
+           { "day": "Sun", "from": "08:30", "to": "17:30"},
+           {"day": "Tue", "from": "08:30", "to": "17:30"},
         ])
     ]
 
-    sessions = [
-        Session("S1", "Search Algorithms", "theory", "AI", "inst_1", 2),
-        Session("S2", "Search Algorithms", "lab", "AI_G1", "inst_2", 2),
-        Session("S3", "Search Algorithms", "lab", "AI_G2", "inst_3", 2),
+    instructors = [
+        Instructor("inst_1", "Dr. Basel", "lecturer", mandatory = [
+            {"day": "Sun", "from": "08:30", "to": "14:30"},
+            {"day": "Tue", "from": "08:30", "to": "14:30"}
+        ]),
+        Instructor("inst_2", "Eng. Nour", "lab_engineer", mandatory = [
+            {"day": "Sun", "from": "10:30", "to": "17:30"},
+            {"day": "Tue", "from": "08:30", "to": "17:30"}
+        ]),
+        Instructor("inst_3", "Eng. Omar", "lab_engineer", mandatory = [
+            {"day": "Sun", "from": "08:30", "to": "17:30"},
+            {"day": "Tue", "from": "08:30", "to": "17:30"}
+        ]),
+        Instructor("inst_4", "Dr. Sami", "lecturer", mandatory = [
+            {"day": "Sun", "from": "08:30", "to": "17:30"}, 
+            {"day": "Tue", "from": "08:30", "to": "17:30"}]),
+    ]
 
-        Session("S4", "Machine Learning", "theory", "AI", "inst_1", 2),
-        Session("S5", "Machine Learning", "lab", "AI_G1", "inst_2", 2),
-        Session("S6", "Machine Learning", "lab", "AI_G2", "inst_3", 2)
+    sessions = [
+        Session("S1", "Search Algorithms", "theory", ["Y4_AI", "Y4_SE"], "inst_1", 2),
+        Session("S2", "Search Algorithms", "lab", ["Y4_AI_G1"], "inst_2", 2),
+        Session("S3", "Search Algorithms", "lab", ["Y4_SE_G1"], "inst_3", 2),
+
+        Session("S4", "Neural Networks", "theory", ["Y4_AI"], "inst_1", 2),
+        Session("S5", "Neural Networks", "lab", ["Y4_AI_G1"], "inst_2", 2),
+
+        Session("S6", "Deep Learning", "theory", ["Y5_AI"], "inst_4", 2),
+        Session("S7", "Deep Learning", "lab", ["Y5_AI_G1"], "inst_3", 2)
     ]
 
     return {
     "days": days,
     "time_slots": time_slots,
+    "group_to_target": group_to_target,
     "rooms": rooms,
     "instructors": instructors,
     "sessions": sessions
