@@ -1,17 +1,42 @@
 
-from sample_data import load_sample_data
 from state import State
+from constraints import is_valid
 import time
 import tracemalloc
 
-def select_next_session(state):
 
+def select_next_session(state):
     unassigned = state.get_unassigned_sessions()
 
     if not unassigned:
         return None
 
     return unassigned[0]
+
+
+def validate_problem(problem):
+    required_keys = {
+        "days",
+        "time_slots",
+        "rooms",
+        "instructors",
+        "sessions"
+    }
+
+    if not isinstance(problem, dict):
+        raise TypeError("Problem must be a dictionary")
+
+    missing_keys = required_keys - problem.keys()
+
+    if missing_keys:
+        raise ValueError(f"Missing problem keys: {missing_keys}")
+
+    for key in required_keys:
+        if not isinstance(problem[key], list):
+            raise TypeError(
+                f"Problem['{key}'] must be a list"
+            )
+
 
 def generate_candidates(problem, state, session, is_valid, metrics):
     candidates = []
@@ -34,7 +59,6 @@ def generate_candidates(problem, state, session, is_valid, metrics):
                     start_time,
                     room.id
                 ):
-
                     candidate = {
                         "day": day,
                         "start_time": start_time,
@@ -46,16 +70,8 @@ def generate_candidates(problem, state, session, is_valid, metrics):
 
     return candidates
 
-def is_valid(problem, state, session, day, start_time, room_id):
-
-    if session.id == "S3":
-        return False
-
-    return True
-
 
 def dfs(state, problem, is_valid, metrics):
-
     metrics["nodes_visited"] += 1
 
     # Base case
@@ -65,12 +81,12 @@ def dfs(state, problem, is_valid, metrics):
     session = select_next_session(state)
 
     candidates = generate_candidates(
-    problem,
-    state,
-    session,
-    is_valid,
-    metrics
-)
+        problem,
+        state,
+        session,
+        is_valid,
+        metrics
+    )
 
     for candidate in candidates:
 
@@ -90,30 +106,8 @@ def dfs(state, problem, is_valid, metrics):
     return False
 
 
-
-def easy_validation(problem, state, session, day, start_time, room_id):
-    return True
-
-
-def medium_validation(problem, state, session, day, start_time, room_id):
-    return (
-        day == "Sun"
-        and start_time in ["08:30", "09:30"]
-    )
-
-
-def hard_validation(problem, state, session, day, start_time, room_id):
-
-    if session.id == "S6":
-        return False
-
-    return (
-        day == "Sun"
-        and start_time == "08:30"
-    )
-    
-    
-def run_test(problem, validator):
+def run_dfs(problem):
+    validate_problem(problem)
 
     state = State(problem["sessions"])
 
@@ -124,80 +118,35 @@ def run_test(problem, validator):
     }
 
     start_time = time.perf_counter()
-
     tracemalloc.start()
 
-    result = dfs(
-        state,
-        problem,
-        validator,
-        metrics
-    )
+    success = dfs(state, problem, is_valid, metrics)
 
     current_memory, peak_memory = tracemalloc.get_traced_memory()
-
     tracemalloc.stop()
 
     end_time = time.perf_counter()
 
+    schedule = []
+
+    if success:
+        for session_id, assignment in state.assignments.items():
+            schedule.append({
+                "session_id": session_id,
+                "day": assignment["day"],
+                "start_time": assignment["start_time"],
+                "room_id": assignment["room_id"]
+            })
+
     return {
-        "solution_found": result,
-        "nodes_visited": metrics["nodes_visited"],
-        "backtrack_count": metrics["backtrack_count"],
-        "generated_states": metrics["generated_states"],
-        "execution_time": end_time - start_time,
-        "current_memory_mb": current_memory / (1024 * 1024),
-        "peak_memory_mb": peak_memory / (1024 * 1024)
+        "success": success,
+        "schedule": schedule,
+        "metrics": {
+            "nodes_visited": metrics["nodes_visited"],
+            "generated_states": metrics["generated_states"],
+            "backtrack_count": metrics["backtrack_count"],
+            "execution_time": end_time - start_time,
+            "current_memory_mb": current_memory / (1024 * 1024),
+            "peak_memory_mb": peak_memory / (1024 * 1024)
+        }
     }
-
-
-if __name__ == "__main__":
-
-    original_problem = load_sample_data()
-
-    # Easy: 2 sessions
-    easy_problem = original_problem.copy()
-    easy_problem["sessions"] = original_problem["sessions"][:2]
-
-    # Medium: 4 sessions
-    medium_problem = original_problem.copy()
-    medium_problem["sessions"] = original_problem["sessions"][:4]
-
-    # Hard: 6 sessions
-    hard_problem = original_problem.copy()
-    hard_problem["sessions"] = original_problem["sessions"][:6]
-
-    tests = [
-        ("Easy", easy_problem, easy_validation),
-        ("Medium", medium_problem, medium_validation),
-        ("Hard", hard_problem, hard_validation)
-    ]
-
-    for name, problem, validator in tests:
-
-        result = run_test(problem, validator)
-
-        print("\n==========", name, "==========")
-
-        print("Solution found:", result["solution_found"])
-        print("Nodes visited:", result["nodes_visited"])
-        print("Generated states:", result["generated_states"])
-        print("Backtrack count:", result["backtrack_count"])
-
-        print(
-            "Execution time:",
-            result["execution_time"],
-            "seconds"
-        )
-
-        print(
-            "Current memory:",
-            result["current_memory_mb"],
-            "MB"
-        )
-
-        print(
-            "Peak memory:",
-            result["peak_memory_mb"],
-            "MB"
-        )
